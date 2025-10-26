@@ -6,7 +6,7 @@ import time
 
 print("Causal Consistency Tests")
 
-# Get primary and secondary clients using        helper
+# Get primary and secondary clients using helper
 client_primary = get_primary_client()
 client_secondary = get_secondary_client()
 
@@ -28,7 +28,7 @@ coll_secondary = db_secondary.get_collection(
 # Clean slate
 coll_primary.delete_many({"_id": {"$in": ["A_doc", "B_doc"]}})
 
- # 1️⃣  Causally related operations (same session)
+ # Causally related operations (same session)
 with client_primary.start_session(causal_consistency=True) as sessionA:
     print("\nCausally related operations (write -> read in same session)")
 
@@ -51,7 +51,7 @@ with client_primary.start_session(causal_consistency=True) as sessionA:
     )
     print("A3: Updated A_doc to v=2")
 
-    # Read again — guaranteed to see updated value (read-your-writes)
+    # Read again
     doc_after = coll_primary.find_one({"_id": "A_doc"}, session=sessionA)
     print(f"A4: Causal read after update saw: {doc_after}")
 
